@@ -1,40 +1,78 @@
-import os
-from PIL import Image
+"""Generate WebP display images without modifying the original photographs."""
 
-# 参数配置
-input_folder = 'images/works'    # 原图文件夹
-output_folder = 'images/works'  # 压缩图输出文件夹
-image_limit = 100
-quality = 85  # 压缩质量（1-95），越低压缩越厉害
+import argparse
+from io import BytesIO
+from pathlib import Path
 
-# 创建输出文件夹
-os.makedirs(output_folder, exist_ok=True)
+from PIL import Image, ImageCms, ImageOps
 
-# 支持的图像格式
-supported_extensions = ('.jpg', '.jpeg', '.png', '.bmp', '.webp')
+ROOT = Path(__file__).resolve().parent
+SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
-# 获取前82张图片
-image_files = [
-    f for f in os.listdir(input_folder)
-    if f.lower().endswith(supported_extensions)
-][:image_limit]
 
-print(f"共找到 {len(image_files)} 张图片，开始压缩...")
+def prepare_image(image):
+    """Apply camera orientation and convert embedded color profiles to sRGB."""
+    profile = image.info.get("icc_profile")
+    image = ImageOps.exif_transpose(image)
+    if profile:
+        image = ImageCms.profileToProfile(
+            image.convert("RGB"),
+            ImageCms.ImageCmsProfile(BytesIO(profile)),
+            ImageCms.createProfile("sRGB"),
+            outputMode="RGB",
+        )
+    return image.convert("RGB")
 
-for idx, filename in enumerate(image_files, 1):
-    input_path = os.path.join(input_folder, filename)
-    output_path = os.path.join(output_folder, filename)
 
-    try:
-        with Image.open(input_path) as img:
-            # 如果是 PNG 可以转成 RGB 再压 JPG 提高压缩率（可选）
-            if img.mode in ("RGBA", "P"):
-                img = img.convert("RGB")
+def compress_images(input_dir, output_dir, thumb_dir, quality=82):
+    """Create display images (2400px longest edge) and 640px-wide previews."""
+    input_dir, output_dir, thumb_dir = map(Path, (input_dir, output_dir, thumb_dir))
+    if not input_dir.is_dir():
+        raise ValueError(f"Input directory does not exist: {input_dir}")
+    paths = sorted(p for p in input_dir.iterdir() if p.suffix.lower() in SUPPORTED_EXTENSIONS)
+    if not paths:
+        raise ValueError(f"No supported images found in {input_dir}")
+    if len({p.stem.casefold() for p in paths}) != len(paths):
+        raise ValueError("Source image names must have unique stems.")
+    if len({p.resolve() for p in (input_dir, output_dir, thumb_dir)}) != 3:
+        raise ValueError("Source, display, and thumbnail directories must be different.")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    thumb_dir.mkdir(parents=True, exist_ok=True)
+    original_bytes = output_bytes = 0
+    for path in paths:
+        with Image.open(path) as original:
+            picture = prepare_image(original)
+            display = picture.copy()
+            display.thumbnail((2400, 2400), Image.Resampling.LANCZOS)
+            thumbnail = picture.copy()
+            if thumbnail.width > 640:
+                thumbnail = thumbnail.resize(
+                    (640, max(1, round(thumbnail.height * 640 / thumbnail.width))),
+                    Image.Resampling.LANCZOS,
+                )
+            for image, folder, image_quality in (
+                (display, output_dir, quality), (thumbnail, thumb_dir, 78)
+            ):
+                destination = folder / f"{path.stem}.webp"
+                # Keep public derivatives free of camera and location metadata.
+                image.info.clear()
+                image.save(destination, format="WEBP", quality=image_quality, method=6)
+                output_bytes += destination.stat().st_size
+        original_bytes += path.stat().st_size
+    print(f"Generated {len(paths)} display images and {len(paths)} thumbnails.")
+    print(f"Originals: {original_bytes / 1024**2:.2f} MiB; WebP assets: {output_bytes / 1024**2:.2f} MiB")
+    print(f"Size reduction: {(1 - output_bytes / original_bytes) * 100:.1f}%")
 
-            # 保存时压缩
-            img.save(output_path, optimize=True, quality=quality)
-            print(f"[{idx}/{len(image_files)}] 压缩完成: {filename}")
-    except Exception as e:
-        print(f"处理 {filename} 时出错: {e}")
 
-print("✅ 全部压缩完成！输出目录：", output_folder)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, required=True, help="Directory containing source photographs")
+    parser.add_argument("--output", type=Path, default=ROOT / "images/works_compressed")
+    parser.add_argument("--thumbnails", type=Path, default=ROOT / "images/works_thumbnails")
+    parser.add_argument("--quality", type=int, choices=range(1, 101), default=82, metavar="1-100")
+    args = parser.parse_args()
+    compress_images(args.input, args.output, args.thumbnails, args.quality)
+
+
+if __name__ == "__main__":
+    main()

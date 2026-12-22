@@ -1,74 +1,101 @@
-# 摄影师个人简历网站
+# Lilhappiness Photography
 
-这是一个现代、响应式的摄影师个人简历网站模板。它旨在帮助摄影师展示其作品集、专业技能和合作经验。
+A responsive photography portfolio for Tengyuan Duan (Lilhappiness), built with HTML, CSS, and vanilla JavaScript.
 
-## 特点
+**Live website:** [duantengyuan.github.io/photography](https://duantengyuan.github.io/photography/)
 
-- 现代响应式设计，适配所有设备屏幕
-- 清晰的作品展示区域，带有筛选功能
-- 交互式时间轴展示合作经验
-- 多种联系方式，包括小红书主页链接
-- 平滑滚动和细致的动画效果
-- 移动端友好的导航菜单
+## Features
 
-## 如何自定义
+- Chinese and English copy with a language switch available on desktop and mobile.
+- Browser-language detection on the first visit and a saved language preference when storage is available.
+- A filterable portfolio with native lazy loading and reserved image dimensions.
+- WebP previews and display images, with full-size display assets fetched when a photograph is opened.
+- An accessible image dialog with keyboard controls, Escape and backdrop dismissal, and loading-error feedback.
+- A responsive collaboration timeline, social links, and contact details.
 
-### 1. 添加您的摄影作品
+## Local preview
 
-1. 在 `images` 文件夹中放置您的摄影作品
-2. 建议的图片分类和命名方式:
-   - 人像摄影: `portrait1.jpg`, `portrait2.jpg` 等
-   - 风景摄影: `landscape1.jpg`, `landscape2.jpg` 等
-   - 纪实摄影: `documentary1.jpg`, `documentary2.jpg` 等
-   - 个人照片: `profile.jpg`
-   - 网站背景: `header-bg.jpg`
+No application build or Node.js dependencies are required. Serve the repository root:
 
-### 2. 修改个人信息
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-编辑 `index.html` 文件，更新以下内容:
+Open [localhost:8000](http://localhost:8000). The static assets are also compatible with GitHub Pages project paths such as `/photography/`.
 
-- 您的姓名和专长
-- 关于您的介绍文字
-- 专业技能和熟练程度
-- 合作经验和时间线
-- 联系方式和社交媒体链接（包括小红书）
+## Project structure
 
-### 3. 自定义颜色和样式
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Page structure, English fallback text, and image references |
+| `css/style.css` | Layout, responsive styles, and dialog appearance |
+| `i18n/zh-CN.js` | Chinese translation dictionary |
+| `i18n/en.js` | English translation dictionary |
+| `js/i18n.js` | Language selection, translated attributes, and preference persistence |
+| `js/main.js` | Navigation, portfolio filtering, and image dialog |
+| `images/works_thumbnails/` | WebP portfolio previews, up to 640 pixels wide |
+| `images/works_compressed/` | WebP display images, up to 2400 pixels on the longest edge |
+| `compress_images.py` | Offline image preparation tool |
 
-如果您想更改网站的颜色方案或其他样式，编辑 `css/style.css` 文件:
+## Updating translations
 
-- 主色调: 搜索 `#4a89dc` 并替换为您喜欢的颜色
-- 小红书颜色: 搜索 `#fe2c55` 并替换为您喜欢的颜色
-- 字体: 在文件顶部修改 `font-family` 属性
-- 背景: 更改 `background-color` 或 `background-image` 属性
+Maintain the same keys in both files under `i18n/`. Add `data-i18n="your.key"` to elements containing translated text. Attribute translations use `data-i18n-alt`, `data-i18n-aria-label`, or `data-i18n-content`.
 
-## 推荐的图片尺寸
+Chinese is selected for Chinese and other non-English browser locales; English is selected for English browser locales. A visitor's explicit selection overrides that default on later visits. If browser storage is disabled, switching still works for the current page.
 
-- 个人照片 (`profile.jpg`): 600x800px
-- 作品图片: 最小宽度 800px，建议使用相同的宽高比
-- 头部背景图 (`header-bg.jpg`): 1920x1080px 或更大
+Keep fallback text in `index.html` in English so the content remains readable without JavaScript. Translation scripts are loaded locally and do not require a translation service.
 
-## 浏览器兼容性
+## Preparing photographs
 
-此网站模板兼容所有现代浏览器，包括:
+Original photographs are not retained in this repository. Prepare new assets from a source folder outside the repository:
 
-- Chrome (最新版)
-- Firefox (最新版)
-- Safari (最新版)
-- Edge (最新版)
-- Opera (最新版)
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python compress_images.py --input /absolute/path/to/source-photos
+```
 
-## 开发技术
+The tool processes every supported source image, normalizes EXIF orientation, converts embedded color profiles to sRGB, and writes WebP assets into the two image directories. It strips camera and location metadata from public derivatives. Source files are never overwritten. Files with the same stem are rejected to prevent output collisions, and conversion errors return a nonzero exit code.
 
-- HTML5
-- CSS3 (Flexbox, Grid, Animations)
-- JavaScript (ES6+)
-- 响应式设计原则
+Display quality defaults to 82 and preview quality to 78. Display quality can be adjusted with `--quality 1-100`. Always regenerate from original source photographs to avoid cumulative quality loss.
 
-## 许可
+When adding a photograph:
 
-此模板可用于个人和商业项目。唯一的要求是不要转售或分发此模板本身。
+1. Generate its preview and display asset.
+2. Add a `.portfolio-item` to `index.html` using the appropriate category class: `city`, `landscape`, `documentary`, or `other`.
+3. Set the image `src` to its preview and `data-full` to its display asset. Use exact filename casing.
+4. Add the preview's intrinsic `width` and `height`, `loading="lazy"`, `decoding="async"`, and a translated `alt` attribute.
 
----
+The hero background uses a compressed display asset and is preloaded with high priority. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Font Awesome icons still use the stylesheet CDN referenced in `index.html`.
 
-祝您使用愉快！如有任何问题或需要帮助，请随时联系。 
+## Verification
+
+Check JavaScript syntax:
+
+```sh
+node --check js/main.js
+node --check js/i18n.js
+node --check i18n/zh-CN.js
+node --check i18n/en.js
+```
+
+Serve the repository and verify these behaviors in a browser:
+
+- Both languages update navigation, body copy, page metadata, image descriptions, and control labels. Refreshing preserves the selected language.
+- Initial loading defers distant previews and does not fetch gallery display images until they are opened.
+- Every category filters correctly, and returning to All restores the complete gallery.
+- Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.
+- All images load after scrolling through the page, with no missing assets or uncaught JavaScript errors.
+- Mobile navigation and language switching work without horizontal scrolling.
+- Blocking external CDN requests does not prevent photographs or translations from loading.
+
+## Publishing
+
+The website is published with GitHub Pages. Deploy the repository root, including both WebP directories and the `i18n/` directory. No backend, package installation, or runtime image conversion is needed on the host.
+
+Local changes become public only after they are committed, pushed to the configured publishing branch, and successfully deployed by GitHub Pages.
+
+## License
+
+The original template permits personal and commercial use, provided the template itself is not resold or redistributed. Photographs remain the property of their respective copyright holders.

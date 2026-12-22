@@ -1,85 +1,93 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lilhappiness-Photographer</title>
+    <title data-i18n="site.title">Lilhappiness · Photography Portfolio</title>
+    <meta name="description" data-i18n-content="site.description" content="Photography by Tengyuan Duan (Lilhappiness): cityscapes, landscapes, documentary, portraits, and pets.">
+    <link rel="preload" as="image" href="images/works_compressed/fg234.webp" fetchpriority="high">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- 导航栏 -->
+    <!-- Navigation -->
     <nav>
         <div class="logo">Photographer</div>
-        <ul class="nav-links">
-            <li><a href="#about">关于我</a></li>
-            <li><a href="#portfolio">作品集</a></li>
-            <li><a href="#experience">合作经验</a></li>
-            <li><a href="#contact">联系方式</a></li>
+        <ul class="nav-links" id="navigation-links">
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
+            <li><a href="#experience" data-i18n="nav.experience">Collaborations</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <div class="burger">
-            <div class="line1"></div>
-            <div class="line2"></div>
-            <div class="line3"></div>
+        <div class="nav-actions">
+            <div class="language-switch" role="group" aria-label="Switch language" data-i18n-aria-label="language.label">
+                <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="false" data-i18n="language.chinese">Chinese</button>
+                <button type="button" data-language="en" lang="en" aria-pressed="true" data-i18n="language.english">EN</button>
+            </div>
+            <button class="burger" type="button" aria-label="Toggle navigation" data-i18n-aria-label="menu.label" aria-expanded="false" aria-controls="navigation-links">
+                <span class="line1"></span>
+                <span class="line2"></span>
+                <span class="line3"></span>
+            </button>
         </div>
     </nav>
 
-    <!-- 头部区域 -->
+    <!-- Hero -->
     <header>
         <div class="header-content">
-            <h1>段腾远</h1>
-            <p>城市 | 风光 | 户外 | 人像萌宠 | 纪实</p>
-            <a href="#portfolio" class="btn">查看作品</a>
+            <h1 data-i18n="hero.name">Tengyuan Duan</h1>
+            <p data-i18n="hero.specialties">Cityscapes | Landscapes | Outdoors | People &amp; Pets | Documentary</p>
+            <a href="#portfolio" class="btn" data-i18n="hero.cta">View portfolio</a>
         </div>
     </header>
 
-    <!-- 关于我 -->
+    <!-- About -->
     <section id="about">
         <div class="container">
-            <h2>关于我</h2>
+            <h2 data-i18n="nav.about">About</h2>
             <div class="about-content">
                 <div class="about-img">
-                    <img src="images/works/4.JPG" alt="个人照片">
+                    <img src="images/works_compressed/4.webp" alt="Photographer portrait" data-i18n-alt="alt.profile" width="1805" height="2400" loading="lazy" decoding="async">
                 </div>
                 <div class="about-text">
-                    <p>我叫段腾远，一个热爱生活的摄影师。同时也是一名互联网自媒体创作者：@秘小乐, 擅长风光摄影，目前居住在北京，喜欢用镜头记录生活。</p>
-                    <p>在我的镜头里，风光不仅是自然与城市的具象呈现，更是时空与情感的对话载体。我擅长以城市与户外风光为创作核心，秉持 "用光影书写大地诗篇" 的理念，致力于捕捉每一处风景中被人忽略的瞬间，将自然的磅礴与城市的脉搏定格成永恒的画面。</p>
+                    <p data-i18n="about.intro">I’m Tengyuan Duan, a Beijing-based photographer and digital creator known as Mi Xiao Le (Lilhappiness). I specialize in landscape photography and love documenting everyday life through my lens.</p>
+                    <p data-i18n="about.story">My landscape photography explores the connection between places, time, and emotion. Working across cities and the outdoors, I use light and shadow to capture overlooked moments, from the grandeur of nature to the rhythm of urban life.</p>
                     
                     <div class="credentials">
                         <div class="credential-item">
                             <i class="fas fa-camera-retro"></i>
-                            <span>视觉中国签约摄影师</span>
+                            <span data-i18n="credentials.vcg">VCG contributing photographer</span>
                         </div>
                         <div class="credential-item">
                             <i class="fas fa-mobile-alt"></i>
-                            <span>vivo签约创作者</span>
+                            <span data-i18n="credentials.vivo">vivo contracted creator</span>
                         </div>
                         <div class="credential-item">
                             <i class="fas fa-image"></i>
-                            <span>米拍、图虫、nisi等多平台签约合作</span>
+                            <span data-i18n="credentials.partners">Collaborations with Mepai, Tuchong, NiSi, and other platforms</span>
                         </div>
                         <div class="credential-item">
                             <i class="fas fa-video"></i>
-                            <span>自媒体创作者</span>
+                            <span data-i18n="credentials.creator">Digital creator</span>
                         </div>
                     </div>
                     
                     <div class="skills">
-                        <h3>专业技能</h3>
+                        <h3 data-i18n="skills.title">Photography skills</h3>
                         <div class="skill-item">
-                            <span>风光摄影</span>
+                            <span data-i18n="category.landscape">Landscape photography</span>
                             <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
                         </div>
                         <div class="skill-item">
-                            <span>人像摄影</span>
+                            <span data-i18n="category.portrait">Portrait photography</span>
                             <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
                         </div>
                         <div class="skill-item">
-                            <span>静物摄影</span>
+                            <span data-i18n="category.still">Still life photography</span>
                             <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
                         </div>
                         <div class="skill-item">
-                            <span>纪实摄影</span>
+                            <span data-i18n="category.documentary">Documentary photography</span>
                             <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
                         </div>
                     </div>
@@ -88,320 +96,320 @@
         </div>
     </section>
 
-    <!-- 作品集 -->
+    <!-- Portfolio -->
     <section id="portfolio">
         <div class="container">
-            <h2>作品集</h2>
+            <h2 data-i18n="nav.portfolio">Portfolio</h2>
             <div class="portfolio-filter">
-                <button class="filter-btn active" data-filter="all">全部</button>
-                <button class="filter-btn" data-filter="city">城市风光</button>
-                <button class="filter-btn" data-filter="landscape">自然风光</button>
-                <button class="filter-btn" data-filter="documentary">纪实摄影</button>
-                <button class="filter-btn" data-filter="other">人像静物</button>
+                <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="filter-btn" data-filter="city" data-i18n="category.city">Cityscapes</button>
+                <button class="filter-btn" data-filter="landscape" data-i18n="category.nature">Landscapes</button>
+                <button class="filter-btn" data-filter="documentary" data-i18n="category.documentary">Documentary photography</button>
+                <button class="filter-btn" data-filter="other" data-i18n="filter.other">People, pets &amp; still life</button>
             </div>
             <div class="portfolio-grid">
-                <!-- 城市风光 (cs) -->
+                <!-- Cityscapes -->
                 <div class="portfolio-item city">
-                    <img src="images/works/cs17.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs17.webp" data-full="images/works_compressed/cs17.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs20.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs20.webp" data-full="images/works_compressed/cs20.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs15.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs15.webp" data-full="images/works_compressed/cs15.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs88.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs88.webp" data-full="images/works_compressed/cs88.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="909" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs123.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs123.webp" data-full="images/works_compressed/cs123.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs16.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs16.webp" data-full="images/works_compressed/cs16.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs28.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs28.webp" data-full="images/works_compressed/cs28.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs5.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs5.webp" data-full="images/works_compressed/cs5.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs87.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs87.webp" data-full="images/works_compressed/cs87.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs21.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs21.webp" data-full="images/works_compressed/cs21.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs2344.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs2344.webp" data-full="images/works_compressed/cs2344.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs42.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs42.webp" data-full="images/works_compressed/cs42.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs4.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs4.webp" data-full="images/works_compressed/cs4.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs6.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs6.webp" data-full="images/works_compressed/cs6.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs3.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs3.webp" data-full="images/works_compressed/cs3.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs111.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs111.webp" data-full="images/works_compressed/cs111.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs853.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs853.webp" data-full="images/works_compressed/cs853.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="429" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs113.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs113.webp" data-full="images/works_compressed/cs113.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs7.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs7.webp" data-full="images/works_compressed/cs7.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="342" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs27.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs27.webp" data-full="images/works_compressed/cs27.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs10.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs10.webp" data-full="images/works_compressed/cs10.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs332.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs332.webp" data-full="images/works_compressed/cs332.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs8.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs8.webp" data-full="images/works_compressed/cs8.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs13.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs13.webp" data-full="images/works_compressed/cs13.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="1024" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs444.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs444.webp" data-full="images/works_compressed/cs444.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs98.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs98.webp" data-full="images/works_compressed/cs98.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs234.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs234.webp" data-full="images/works_compressed/cs234.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="280" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs19.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs19.webp" data-full="images/works_compressed/cs19.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="1003" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs232.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs232.webp" data-full="images/works_compressed/cs232.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="426" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs222.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs222.webp" data-full="images/works_compressed/cs222.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="390" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs9.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs9.webp" data-full="images/works_compressed/cs9.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="800" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs112.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs112.webp" data-full="images/works_compressed/cs112.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs11.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs11.webp" data-full="images/works_compressed/cs11.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs842.jpg" alt="城市风光">
+                    <img src="images/works_thumbnails/cs842.webp" data-full="images/works_compressed/cs842.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="400" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item city">
-                    <img src="images/works/cs23.JPG" alt="城市风光">
+                    <img src="images/works_thumbnails/cs23.webp" data-full="images/works_compressed/cs23.webp" alt="Cityscapes" data-i18n-alt="category.city" width="640" height="853" loading="lazy" decoding="async">
                 </div>
                 
-                <!-- 自然风光 (fg) -->
+                <!-- Landscapes -->
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg12.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg12.webp" data-full="images/works_compressed/fg12.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg559.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg559.webp" data-full="images/works_compressed/fg559.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="360" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg5738.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg5738.webp" data-full="images/works_compressed/fg5738.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="239" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg234.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg234.webp" data-full="images/works_compressed/fg234.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg444.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg444.webp" data-full="images/works_compressed/fg444.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg8.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg8.webp" data-full="images/works_compressed/fg8.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg10.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg10.webp" data-full="images/works_compressed/fg10.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg1.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg1.webp" data-full="images/works_compressed/fg1.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg11.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg11.webp" data-full="images/works_compressed/fg11.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="853" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg2.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg2.webp" data-full="images/works_compressed/fg2.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg4.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg4.webp" data-full="images/works_compressed/fg4.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="483" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg822.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg822.webp" data-full="images/works_compressed/fg822.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg13.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg13.webp" data-full="images/works_compressed/fg13.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg83.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg83.webp" data-full="images/works_compressed/fg83.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg558.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg558.webp" data-full="images/works_compressed/fg558.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="360" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg456.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg456.webp" data-full="images/works_compressed/fg456.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="360" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg998.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg998.webp" data-full="images/works_compressed/fg998.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="360" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg991.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg991.webp" data-full="images/works_compressed/fg991.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="371" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg34.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg34.webp" data-full="images/works_compressed/fg34.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="578" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg29.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg29.webp" data-full="images/works_compressed/fg29.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg7.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg7.webp" data-full="images/works_compressed/fg7.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="853" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg3.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg3.webp" data-full="images/works_compressed/fg3.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="853" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg5.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg5.webp" data-full="images/works_compressed/fg5.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg98y.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg98y.webp" data-full="images/works_compressed/fg98y.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg6.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg6.webp" data-full="images/works_compressed/fg6.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg9.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg9.webp" data-full="images/works_compressed/fg9.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg333.JPG" alt="自然风光">
+                    <img src="images/works_thumbnails/fg333.webp" data-full="images/works_compressed/fg333.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item landscape">
-                    <img src="images/works/fg7782.jpg" alt="自然风光">
+                    <img src="images/works_thumbnails/fg7782.webp" data-full="images/works_compressed/fg7782.webp" alt="Landscapes" data-i18n-alt="category.nature" width="640" height="902" loading="lazy" decoding="async">
                 </div>
                 
-                <!-- 纪实摄影 (js) -->
+                <!-- Documentary -->
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js76.jpg" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js76.webp" data-full="images/works_compressed/js76.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="512" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js80.jpg" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js80.webp" data-full="images/works_compressed/js80.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js345.jpg" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js345.webp" data-full="images/works_compressed/js345.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js1.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js1.webp" data-full="images/works_compressed/js1.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js82.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js82.webp" data-full="images/works_compressed/js82.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js11.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js11.webp" data-full="images/works_compressed/js11.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js2.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js2.webp" data-full="images/works_compressed/js2.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="480" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js3.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js3.webp" data-full="images/works_compressed/js3.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item documentary">
-                    <img src="images/works/js5.JPG" alt="纪实摄影">
+                    <img src="images/works_thumbnails/js5.webp" data-full="images/works_compressed/js5.webp" alt="Documentary photography" data-i18n-alt="category.documentary" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 
-                <!-- 人像、动物、静物 (rx, dw, jw) -->
+                <!-- People, pets, and still life -->
                 <div class="portfolio-item other">
-                    <img src="images/works/rx24.JPG" alt="人像摄影">
+                    <img src="images/works_thumbnails/rx24.webp" data-full="images/works_compressed/rx24.webp" alt="Portrait photography" data-i18n-alt="category.portrait" width="640" height="428" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/dw8.jpg" alt="动物摄影">
+                    <img src="images/works_thumbnails/dw8.webp" data-full="images/works_compressed/dw8.webp" alt="Animal photography" data-i18n-alt="category.animal" width="640" height="956" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/jw222.jpg" alt="静物摄影">
+                    <img src="images/works_thumbnails/jw222.webp" data-full="images/works_compressed/jw222.webp" alt="Still life photography" data-i18n-alt="category.still" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/rx1.jpg" alt="人像摄影">
+                    <img src="images/works_thumbnails/rx1.webp" data-full="images/works_compressed/rx1.webp" alt="Portrait photography" data-i18n-alt="category.portrait" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/dw4.JPG" alt="动物摄影">
+                    <img src="images/works_thumbnails/dw4.webp" data-full="images/works_compressed/dw4.webp" alt="Animal photography" data-i18n-alt="category.animal" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/dw3.JPG" alt="动物摄影">
+                    <img src="images/works_thumbnails/dw3.webp" data-full="images/works_compressed/dw3.webp" alt="Animal photography" data-i18n-alt="category.animal" width="640" height="960" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/dw2.JPG" alt="动物摄影">
+                    <img src="images/works_thumbnails/dw2.webp" data-full="images/works_compressed/dw2.webp" alt="Animal photography" data-i18n-alt="category.animal" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/dw1.JPG" alt="动物摄影">
+                    <img src="images/works_thumbnails/dw1.webp" data-full="images/works_compressed/dw1.webp" alt="Animal photography" data-i18n-alt="category.animal" width="640" height="427" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item other">
-                    <img src="images/works/rx4.JPG" alt="人像摄影">
+                    <img src="images/works_thumbnails/rx4.webp" data-full="images/works_compressed/rx4.webp" alt="Portrait photography" data-i18n-alt="category.portrait" width="640" height="973" loading="lazy" decoding="async">
                 </div>
                 
-                <!-- 其他未分类图片 -->
+                <!-- Other photographs -->
                 <div class="portfolio-item all">
-                    <img src="images/works/4.JPG" alt="摄影作品">
+                    <img src="images/works_thumbnails/4.webp" data-full="images/works_compressed/4.webp" alt="Photography" data-i18n-alt="category.work" width="640" height="851" loading="lazy" decoding="async">
                 </div>
                 <div class="portfolio-item all">
-                    <img src="images/works/jtbj.JPG" alt="摄影作品">
+                    <img src="images/works_thumbnails/jtbj.webp" data-full="images/works_compressed/jtbj.webp" alt="Photography" data-i18n-alt="category.work" width="640" height="427" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 合作经验 -->
+    <!-- Collaborations -->
     <section id="experience">
         <div class="container">
-            <h2>合作经验</h2>
+            <h2 data-i18n="nav.experience">Collaborations</h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-date">
-                        <img src="images/works/js82.JPG" alt="政府合作">
+                        <img src="images/works_thumbnails/js82.webp" alt="Public sector" data-i18n-alt="experience.government" width="640" height="960" loading="lazy" decoding="async">
                     </div>
                     <div class="timeline-content">
-                        <h3>政府合作</h3>
-                        <p>京西模式口驼铃古道文化节官方拍摄记录</p>
+                        <h3 data-i18n="experience.government">Public sector</h3>
+                        <p data-i18n="experience.government.detail">Official photography for the Moshikou Camel Bell Ancient Road Cultural Festival in western Beijing.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-date">
-                        <img src="images/works/cs2344.JPG" alt="商业合作">
+                        <img src="images/works_thumbnails/cs2344.webp" alt="Commercial projects" data-i18n-alt="experience.commercial" width="640" height="960" loading="lazy" decoding="async">
                     </div>
                     <div class="timeline-content">
-                        <h3>商业合作</h3>
-                        <p>望京小街开市拍摄记录</p>
+                        <h3 data-i18n="experience.commercial">Commercial projects</h3>
+                        <p data-i18n="experience.commercial.detail">Photography documenting the opening of Wangjing Walk.</p>
                     </div>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-date">
-                        <img src="images/works/jw222.jpg" alt="自媒体合作">
+                        <img src="images/works_thumbnails/jw222.webp" alt="Creator collaborations" data-i18n-alt="experience.creator" width="640" height="960" loading="lazy" decoding="async">
                     </div>
                     <div class="timeline-content">
-                        <h3>自媒体合作</h3>
-                        <p>互联网自媒体商品样片拍摄</p>
+                        <h3 data-i18n="experience.creator">Creator collaborations</h3>
+                        <p data-i18n="experience.creator.detail">Product photography for digital creators.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 联系方式 -->
+    <!-- Contact -->
     <section id="contact">
         <div class="container">
-            <h2>联系我</h2>
+            <h2 data-i18n="contact.title">Get in touch</h2>
             <div class="contact-info">
                 <div class="contact-item">
                     <i class="fas fa-envelope"></i>
@@ -413,15 +421,15 @@
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    <p>北京市丰台区</p>
+                    <p data-i18n="contact.location">Fengtai District, Beijing, China</p>
                 </div>
             </div>
             <div class="social-links">
-                <a href="https://www.xiaohongshu.com/user/profile/6258314000000000210264ad?xsec_token=YBuJWHkObNyV55oRaDr8-SXKm_205Fk2x-7Kxwg_uqRTo=&xsec_source=app_share&xhsshare=CopyLink&appuid=63eaed030000000026012d66&apptime=1747652229&share_id=1d5987a00626463a9af735726b2e9c69" target="_blank" class="xiaohongshu">
-                    <img src="images/logo.png" alt="小红书" class="xiaohongshu-img">
+                <a href="https://www.xiaohongshu.com/user/profile/6258314000000000210264ad?xsec_token=YBuJWHkObNyV55oRaDr8-SXKm_205Fk2x-7Kxwg_uqRTo=&xsec_source=app_share&xhsshare=CopyLink&appuid=63eaed030000000026012d66&apptime=1747652229&share_id=1d5987a00626463a9af735726b2e9c69" target="_blank" rel="noopener noreferrer" class="xiaohongshu" aria-label="Xiaohongshu" data-i18n-aria-label="social.rednote">
+                    <img src="images/logo.png" alt="Xiaohongshu" data-i18n-alt="social.rednote" class="xiaohongshu-img" width="600" height="600" loading="lazy" decoding="async">
                 </a>
-                <a href="https://weibo.com/u/3900042828" target="_blank" class="weibo"><i class="fab fa-weibo"></i></a>
-                <a href="javascript:void(0)" class="wechat"><i class="fab fa-weixin"></i>
+                <a href="https://weibo.com/u/3900042828" target="_blank" rel="noopener noreferrer" class="weibo" aria-label="Weibo" data-i18n-aria-label="social.weibo"><i class="fab fa-weibo"></i></a>
+                <a href="javascript:void(0)" class="wechat" aria-label="WeChat" data-i18n-aria-label="social.wechat"><i class="fab fa-weixin"></i>
                     <div class="wechat-qrcode">
                         <p>Lilhappiness</p>
                     </div>
@@ -430,13 +438,16 @@
         </div>
     </section>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2025 秘小乐 - 摄影师个人简历. 保留所有权利.</p>
+            <p data-i18n="footer.copyright">© 2025 Lilhappiness — Photographer. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="i18n/zh-CN.js" defer></script>
+    <script src="i18n/en.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/main.js" defer></script>
 </body>
-</html> 
+</html>
