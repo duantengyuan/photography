@@ -11,6 +11,7 @@ A responsive photography portfolio for Tengyuan Duan (Lilhappiness), built with 
 - A filterable portfolio with native lazy loading and reserved image dimensions.
 - WebP previews and display images, with full-size display assets fetched when a photograph is opened.
 - An accessible image dialog with keyboard controls, Escape and backdrop dismissal, and loading-error feedback.
+- Social profiles for Xiaohongshu, Weibo, and Douyin, plus linked featured videos and view counts.
 - A responsive collaboration timeline, social links, and contact details.
 
 ## Local preview
@@ -63,11 +64,19 @@ Display quality defaults to 82 and preview quality to 78. Display quality can be
 When adding a photograph:
 
 1. Generate its preview and display asset.
-2. Add a `.portfolio-item` to `index.html` using the appropriate category class: `city`, `landscape`, `documentary`, or `other`.
+2. Add a `.portfolio-item` to `index.html` using the appropriate category class: `city`, `landscape`, or `documentary`.
 3. Set the image `src` to its preview and `data-full` to its display asset. Use exact filename casing.
 4. Add the preview's intrinsic `width` and `height`, `loading="lazy"`, `decoding="async"`, and a translated `alt` attribute.
 
 The hero background uses a compressed display asset and is preloaded with high priority. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Font Awesome icons still use the stylesheet CDN referenced in `index.html`.
+
+## Portfolio content
+
+Social profiles and featured videos appear between About and Portfolio. Profile names, captions, view counts, collaboration lists, and image descriptions are maintained in both language dictionaries. Follower and view counts are supplied by the photographer and maintained manually; the site does not query social platforms for statistics.
+
+Video features open the supplied Douyin and Xiaohongshu links in a new tab. They use local WebP cover images and do not embed external video players. Social links are canonical profile URLs without share-tracking parameters.
+
+The portfolio contains cityscapes, landscapes, and documentary photography. The former people, pets, and still-life category and its image assets have been removed; the personal portrait remains in About. The hero and its preload use `mountain-temple-panorama.webp`.
 
 ## Verification
 
@@ -88,6 +97,8 @@ Serve the repository and verify these behaviors in a browser:
 - Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.
 - All images load after scrolling through the page, with no missing assets or uncaught JavaScript errors.
 - Mobile navigation and language switching work without horizontal scrolling.
+- Social profile and video links match the supplied destinations in both languages.
+- Retired portfolio categories have no remaining cards, filters, or image references.
 - Blocking external CDN requests does not prevent photographs or translations from loading.
 
 ## Publishing
