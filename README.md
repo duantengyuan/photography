@@ -74,9 +74,9 @@ The first hero photograph is preloaded with high priority. The remaining hero ph
 
 ## Portfolio content
 
-Social profiles and featured videos appear between About and Portfolio. Profile names, captions, view counts, collaboration lists, and image descriptions are maintained in both language dictionaries. Follower and view counts are supplied by the photographer and maintained manually; the site does not query social platforms for statistics.
+Social profiles and featured videos appear between About and Portfolio. Their platform labels use local brand icons; sources and licensing are documented in `images/icons/README.md`. Profile names, captions, view counts, collaboration lists, and image descriptions are maintained in both language dictionaries. Follower and view counts are supplied by the photographer and maintained manually; the site does not query social platforms for statistics.
 
-Video features open the supplied Douyin and Xiaohongshu links in a new tab. They use local WebP cover images and do not embed external video players. Social links are canonical profile URLs without share-tracking parameters.
+Video features open the supplied Douyin and Xiaohongshu links in a new tab. They use local WebP cover images and do not embed external video players. Social links are canonical profile URLs without share-tracking parameters. Contact links for Xiaohongshu, Weibo, and Douyin mirror the social profile destinations; update both locations together when an account URL changes.
 
 The portfolio contains cityscapes, landscapes, and documentary photography. The former people, pets, and still-life category and its image assets have been removed; the personal portrait remains in About. The hero rotates through five horizontal nature photographs: `snow-mountain-panorama.webp`, `winter-mountain-river.webp`, `autumn-valley-aerial.webp`, `lone-tree-in-mist.webp`, and `fg333.webp`.
 
@@ -109,7 +109,7 @@ Serve the repository and verify these behaviors in a browser:
 - Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.
 - All images load after scrolling through the page, with no missing assets or uncaught JavaScript errors.
 - Mobile navigation and language switching work without horizontal scrolling.
-- Social profile and video links match the supplied destinations in both languages.
+- Social profile, contact, and video links match the supplied destinations in both languages. The WeChat contact tooltip remains inside the viewport on narrow screens.
 - Retired portfolio categories have no remaining cards, filters, or image references.
 - Blocking external CDN requests does not prevent photographs or translations from loading.
 

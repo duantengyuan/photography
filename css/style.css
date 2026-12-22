@@ -465,6 +465,22 @@ header {
     transform: translateY(-3px);
 }
 
+.social-links a.douyin {
+    background-color: #161823;
+    color: white;
+}
+
+.social-links a.douyin:hover {
+    background-color: #303036;
+}
+
+.social-links .platform-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 0;
+    background-color: currentColor;
+}
+
 .social-links a.wechat {
     background-color: #07c160;
     color: white;
@@ -479,8 +495,9 @@ header {
 .wechat-qrcode {
     position: absolute;
     top: -90px;
-    left: 50%;
-    transform: translateX(-50%) scale(0);
+    right: 0;
+    transform: scale(0);
+    transform-origin: bottom right;
     background-color: white;
     padding: 15px;
     border-radius: 5px;
@@ -497,8 +514,7 @@ header {
     content: '';
     position: absolute;
     bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 15px;
     border-width: 10px 10px 0;
     border-style: solid;
     border-color: white transparent transparent;
@@ -515,8 +531,9 @@ header {
     color: #07c160;
 }
 
-.social-links a.wechat:hover .wechat-qrcode {
-    transform: translateX(-50%) scale(1);
+.social-links a.wechat:hover .wechat-qrcode,
+.social-links a.wechat:focus-visible .wechat-qrcode {
+    transform: scale(1);
     opacity: 1;
 }
 
@@ -955,7 +972,9 @@ section {
 }
 
 .profile-platform {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 12px;
     color: var(--platform-color);
     font-size: 0.95rem;
@@ -1069,6 +1088,9 @@ section {
 }
 
 .video-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #5b6672;
     font-size: 0.95rem;
 }
@@ -1321,4 +1343,41 @@ section {
     .hero-slide {
         transition: none;
     }
+}
+
+
+/* Local platform marks remain visible when external icon fonts are unavailable. */
+.platform-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.platform-icon-weibo {
+    border-radius: 0;
+    background-color: #e6162d;
+    -webkit-mask: url('../images/icons/weibo.svg') center / contain no-repeat;
+    mask: url('../images/icons/weibo.svg') center / contain no-repeat;
+}
+
+.platform-icon-douyin {
+    border-radius: 0;
+    background-color: #161823;
+    -webkit-mask: url('../images/icons/douyin.svg') center / contain no-repeat;
+    mask: url('../images/icons/douyin.svg') center / contain no-repeat;
+}
+
+.platform-icon-wechat {
+    background-color: #07c160;
+    -webkit-mask: url('../images/icons/wechat.svg') center / contain no-repeat;
+    mask: url('../images/icons/wechat.svg') center / contain no-repeat;
+}
+
+.video-platform .platform-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
 }
