@@ -15,7 +15,6 @@ window.photographyLocales["zh-CN"] = {
     "filter.all": "全部",
     "category.city": "城市风光",
     "category.nature": "自然风光",
-    "category.work": "摄影作品",
     "experience.government": "政府合作",
     "experience.government.detail": "京西模式口驼铃古道文化节官方拍摄记录",
     "experience.commercial": "商业合作",

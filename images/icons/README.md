@@ -8,4 +8,4 @@ Sources:
 - [TikTok SVG](https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/svgs/brands/tiktok.svg), used for the Douyin platform label.
 - [WeChat SVG](https://github.com/FortAwesome/Font-Awesome/blob/6.0.0/svgs/brands/weixin.svg)
 
-The Xiaohongshu mark reuses the existing `images/logo.png` asset. Platform marks accompany visible platform names and are hidden from assistive technology to avoid duplicate announcements. CSS masks apply platform colors to the local SVGs.
+The Xiaohongshu mark uses a 180-pixel copy of the original logo in `xiaohongshu.png`. Platform marks accompany visible platform names and are hidden from assistive technology to avoid duplicate announcements. CSS masks apply platform colors to the local SVGs.

@@ -74,7 +74,7 @@ When adding a photograph:
 3. Set the image `src` to its preview and `data-full` to its display asset. Use exact filename casing.
 4. Add the preview's intrinsic `width` and `height`, `loading="lazy"`, `decoding="async"`, and a translated `alt` attribute.
 
-The first hero photograph is preloaded with high priority. The remaining hero photographs load only when selected or when automatic rotation reaches them. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Font Awesome icons still use the stylesheet CDN referenced in `index.html`.
+The first hero photograph is preloaded with high priority. The remaining hero photographs load only when selected or when automatic rotation reaches them. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Credential and contact icons use inline SVGs. No external icon stylesheet or font is required.
 
 ## Portfolio content
 
@@ -115,7 +115,7 @@ Serve the repository and verify these behaviors in a browser:
 - Mobile navigation and language switching work without horizontal scrolling.
 - Social profile, contact, and video links match the supplied destinations in both languages. The WeChat contact tooltip remains inside the viewport on narrow screens.
 - Retired portfolio categories have no remaining cards, filters, or image references.
-- Blocking external CDN requests does not prevent photographs or translations from loading.
+- Check image references in HTML (including `data-full` and `data-src`), JavaScript, and CSS masks before removing assets.
 
 ## Publishing
 

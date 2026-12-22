@@ -15,7 +15,6 @@ window.photographyLocales["en"] = {
     "filter.all": "All",
     "category.city": "Cityscapes",
     "category.nature": "Landscapes",
-    "category.work": "Photography",
     "experience.government": "Public sector",
     "experience.government.detail": "Official photography for the Moshikou Camel Bell Ancient Road Cultural Festival in western Beijing.",
     "experience.commercial": "Commercial projects",
