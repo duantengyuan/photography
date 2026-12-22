@@ -91,5 +91,18 @@ window.photographyLocales["en"] = {
     "photo.city-light-trails": "City traffic light trails",
     "photo.city-sunset": "City sunset",
     "photo.station-at-dusk": "Station at dusk",
-    "photo.city-tower-at-dusk": "City tower at dusk"
+    "photo.city-tower-at-dusk": "City tower at dusk",
+    "hero.gallery": "Landscape slideshow",
+    "hero.controls": "Slideshow controls",
+    "hero.photos": "Choose a landscape photograph",
+    "hero.previous": "Previous landscape photograph",
+    "hero.next": "Next landscape photograph",
+    "hero.pause": "Pause slideshow",
+    "hero.play": "Play slideshow",
+    "hero.coast": "Coastal sunset",
+    "hero.showSnow": "Show the mountain panorama",
+    "hero.showRiver": "Show the winter river",
+    "hero.showValley": "Show the autumn valley",
+    "hero.showTree": "Show the tree in mist",
+    "hero.showCoast": "Show the coastal sunset"
 };

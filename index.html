@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="site.title">Lilhappiness · Photography Portfolio</title>
     <meta name="description" data-i18n-content="site.description" content="Photography by Tengyuan Duan (Lilhappiness): cityscapes, landscapes, documentary work, brand collaborations, and featured social media projects.">
-    <link rel="preload" as="image" href="images/works_compressed/mountain-temple-panorama.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="images/works_compressed/snow-mountain-panorama.webp" fetchpriority="high">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -34,11 +34,30 @@
     </nav>
 
     <!-- Hero -->
-    <header>
+    <header class="hero-carousel" role="region" aria-label="Landscape slideshow" data-i18n-aria-label="hero.gallery">
+        <div class="hero-slides" aria-live="off">
+            <img class="hero-slide is-active" src="images/works_compressed/snow-mountain-panorama.webp" alt="Snow-covered mountain panorama" data-i18n-alt="photo.snow-mountain-panorama" width="2400" height="898" decoding="async" fetchpriority="high" loading="eager" aria-hidden="false">
+            <img class="hero-slide" data-src="images/works_compressed/winter-mountain-river.webp" alt="Winter mountains and river" data-i18n-alt="photo.winter-mountain-river" width="2400" height="1799" decoding="async" aria-hidden="true">
+            <img class="hero-slide" data-src="images/works_compressed/autumn-valley-aerial.webp" alt="Aerial view of an autumn valley" data-i18n-alt="photo.autumn-valley-aerial" width="2400" height="1600" decoding="async" aria-hidden="true">
+            <img class="hero-slide" data-src="images/works_compressed/lone-tree-in-mist.webp" alt="A lone tree in mist" data-i18n-alt="photo.lone-tree-in-mist" width="2400" height="1600" decoding="async" aria-hidden="true">
+            <img class="hero-slide" data-src="images/works_compressed/fg333.webp" alt="Coastal sunset" data-i18n-alt="hero.coast" width="2400" height="1600" decoding="async" aria-hidden="true">
+        </div>
         <div class="header-content">
             <h1 data-i18n="hero.name">Tengyuan Duan</h1>
             <p data-i18n="hero.specialties">Cityscapes | Landscapes | Outdoors | Documentary</p>
             <a href="#portfolio" class="btn" data-i18n="hero.cta">View portfolio</a>
+        </div>
+        <div class="hero-controls" role="group" aria-label="Slideshow controls" data-i18n-aria-label="hero.controls" hidden>
+            <button class="hero-previous" type="button" aria-label="Previous landscape photograph" data-i18n-aria-label="hero.previous"><span aria-hidden="true">‹</span></button>
+            <div class="hero-dots" role="group" aria-label="Choose a landscape photograph" data-i18n-aria-label="hero.photos">
+                <button class="hero-dot" type="button" data-slide="0" aria-label="Show the mountain panorama" data-i18n-aria-label="hero.showSnow" aria-current="true"></button>
+                <button class="hero-dot" type="button" data-slide="1" aria-label="Show the winter river" data-i18n-aria-label="hero.showRiver" aria-current="false"></button>
+                <button class="hero-dot" type="button" data-slide="2" aria-label="Show the autumn valley" data-i18n-aria-label="hero.showValley" aria-current="false"></button>
+                <button class="hero-dot" type="button" data-slide="3" aria-label="Show the tree in mist" data-i18n-aria-label="hero.showTree" aria-current="false"></button>
+                <button class="hero-dot" type="button" data-slide="4" aria-label="Show the coastal sunset" data-i18n-aria-label="hero.showCoast" aria-current="false"></button>
+            </div>
+            <button class="hero-next" type="button" aria-label="Next landscape photograph" data-i18n-aria-label="hero.next"><span aria-hidden="true">›</span></button>
+            <button class="hero-playback" type="button" aria-label="Pause slideshow" data-i18n-aria-label="hero.pause"><span aria-hidden="true"></span></button>
         </div>
     </header>
 
@@ -566,5 +585,6 @@
     <script src="i18n/en.js" defer></script>
     <script src="js/i18n.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/hero-carousel.js" defer></script>
 </body>
 </html>

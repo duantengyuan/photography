@@ -8,6 +8,7 @@ A responsive photography portfolio for Tengyuan Duan (Lilhappiness), built with 
 
 - Chinese and English copy with a language switch available on desktop and mobile.
 - Browser-language detection on the first visit and a saved language preference when storage is available.
+- A landscape hero slideshow with automatic rotation, keyboard controls, touch swipes, and a pause button.
 - A filterable portfolio with native lazy loading and reserved image dimensions.
 - WebP previews and display images, with full-size display assets fetched when a photograph is opened.
 - An accessible image dialog with keyboard controls, Escape and backdrop dismissal, and loading-error feedback.
@@ -34,6 +35,7 @@ Open [localhost:8000](http://localhost:8000). The static assets are also compati
 | `i18n/en.js` | English translation dictionary |
 | `js/i18n.js` | Language selection, translated attributes, and preference persistence |
 | `js/main.js` | Navigation, portfolio filtering, and image dialog |
+| `js/hero-carousel.js` | Hero slideshow loading, navigation, and playback |
 | `images/works_thumbnails/` | WebP portfolio previews, up to 640 pixels wide |
 | `images/works_compressed/` | WebP display images, up to 2400 pixels on the longest edge |
 | `compress_images.py` | Offline image preparation tool |
@@ -68,7 +70,7 @@ When adding a photograph:
 3. Set the image `src` to its preview and `data-full` to its display asset. Use exact filename casing.
 4. Add the preview's intrinsic `width` and `height`, `loading="lazy"`, `decoding="async"`, and a translated `alt` attribute.
 
-The hero background uses a compressed display asset and is preloaded with high priority. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Font Awesome icons still use the stylesheet CDN referenced in `index.html`.
+The first hero photograph is preloaded with high priority. The remaining hero photographs load only when selected or when automatic rotation reaches them. Portfolio previews and below-the-fold images use browser-native lazy loading, so image rendering does not depend on an external JavaScript CDN. Font Awesome icons still use the stylesheet CDN referenced in `index.html`.
 
 ## Portfolio content
 
@@ -76,7 +78,15 @@ Social profiles and featured videos appear between About and Portfolio. Profile 
 
 Video features open the supplied Douyin and Xiaohongshu links in a new tab. They use local WebP cover images and do not embed external video players. Social links are canonical profile URLs without share-tracking parameters.
 
-The portfolio contains cityscapes, landscapes, and documentary photography. The former people, pets, and still-life category and its image assets have been removed; the personal portrait remains in About. The hero and its preload use `mountain-temple-panorama.webp`.
+The portfolio contains cityscapes, landscapes, and documentary photography. The former people, pets, and still-life category and its image assets have been removed; the personal portrait remains in About. The hero rotates through five horizontal nature photographs: `snow-mountain-panorama.webp`, `winter-mountain-river.webp`, `autumn-valley-aerial.webp`, `lone-tree-in-mist.webp`, and `fg333.webp`.
+
+### Hero slideshow behavior
+
+Slides rotate every six seconds, after the next image has loaded and decoded. A failed image leaves the current photograph visible and is skipped on subsequent rotations. Manual navigation pauses automatic rotation until Play is selected. Previous/Next, the photograph selectors, Left/Right, Home/End, and horizontal touch swipes support manual navigation.
+
+Playback temporarily pauses when the hero is off screen, the browser tab is hidden, or a pointer or keyboard focus is inside the hero. Visitors who prefer reduced motion start with automatic rotation disabled and no fade transition. Without JavaScript, the first photograph and introduction remain visible.
+
+When changing the hero selection in `index.html`, use horizontal compressed images, keep the first `src` and preload URL aligned, and maintain matching photograph selectors and translated descriptions. Other slides use `data-src` to avoid downloading all hero photographs during initial loading.
 
 ## Verification
 
@@ -84,6 +94,7 @@ Check JavaScript syntax:
 
 ```sh
 node --check js/main.js
+node --check js/hero-carousel.js
 node --check js/i18n.js
 node --check i18n/zh-CN.js
 node --check i18n/en.js
@@ -92,6 +103,7 @@ node --check i18n/en.js
 Serve the repository and verify these behaviors in a browser:
 
 - Both languages update navigation, body copy, page metadata, image descriptions, and control labels. Refreshing preserves the selected language.
+- The hero loads only its first photograph initially. Rotation, manual navigation, touch swipes, playback controls, reduced-motion behavior, and failed-image handling work without blanking the current photograph.
 - Initial loading defers distant previews and does not fetch gallery display images until they are opened.
 - Every category filters correctly, and returning to All restores the complete gallery.
 - Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.

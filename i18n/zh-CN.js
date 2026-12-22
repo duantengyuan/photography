@@ -91,5 +91,18 @@ window.photographyLocales["zh-CN"] = {
     "photo.city-light-trails": "城市车流光轨",
     "photo.city-sunset": "城市落日",
     "photo.station-at-dusk": "暮色中的车站",
-    "photo.city-tower-at-dusk": "暮色中的城市高楼"
+    "photo.city-tower-at-dusk": "暮色中的城市高楼",
+    "hero.gallery": "自然风光轮播",
+    "hero.controls": "轮播控制",
+    "hero.photos": "选择风景照片",
+    "hero.previous": "上一张风景照片",
+    "hero.next": "下一张风景照片",
+    "hero.pause": "暂停轮播",
+    "hero.play": "播放轮播",
+    "hero.coast": "海岸日落",
+    "hero.showSnow": "查看雪山全景",
+    "hero.showRiver": "查看冬日山河",
+    "hero.showValley": "查看秋色山谷",
+    "hero.showTree": "查看雾中独树",
+    "hero.showCoast": "查看海岸日落"
 };
