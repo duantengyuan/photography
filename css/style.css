@@ -163,38 +163,61 @@ header {
 }
 
 /* 关于我 */
-.about-content {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 30px;
+.about-content,
+.about-details {
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    gap: clamp(28px, 4vw, 60px);
+    text-align: left;
 }
 
-.about-img {
-    flex: 1;
-    min-width: 300px;
+.about-content {
+    align-items: center;
 }
 
 .about-img img {
+    display: block;
     width: 100%;
     border-radius: 8px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-}
-
-.about-text {
-    flex: 1;
-    min-width: 300px;
-    text-align: left;
 }
 
 .about-text p {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    text-align: left;
+    line-height: 1.8;
+    text-wrap: pretty;
 }
 
-.honors {
-    margin-bottom: 24px;
+.about-text p:first-child {
+    margin-bottom: 16px;
+    font-size: clamp(1.125rem, 1.5vw, 1.25rem);
+    font-weight: 500;
+}
+
+.about-text p + p {
+    color: #515c67;
+}
+
+.about-details {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid #dce2e8;
+}
+
+@media (max-width: 850px) {
+    .about-content,
+    .about-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-img {
+        width: min(100%, 420px);
+        justify-self: center;
+    }
+
+    .about-details {
+        margin-top: 24px;
+        padding-top: 24px;
+    }
 }
 
 .honors h3,
@@ -258,7 +281,7 @@ header {
     white-space: nowrap;
 }
 
-@media (max-width: 480px), (min-width: 769px) and (max-width: 1080px) {
+@media (max-width: 480px), (min-width: 851px) and (max-width: 1150px) {
     .detail-row {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -734,8 +757,7 @@ footer {
 .credentials {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin: 28px 0 36px;
+    margin-top: 24px;
 }
 
 .credential-item {
@@ -743,10 +765,12 @@ footer {
     grid-template-columns: 24px minmax(0, 1fr);
     align-items: start;
     gap: 16px;
-    padding: 18px 20px;
-    border: 1px solid #e2e7ec;
-    border-radius: 8px;
-    background-color: #fff;
+    padding: 14px 0;
+    border-top: 1px solid #dce2e8;
+}
+
+.credential-item:last-child {
+    padding-bottom: 0;
 }
 
 .credential-item .line-icon {
@@ -786,7 +810,6 @@ footer {
 @media screen and (max-width: 480px) {
     .credential-item {
         gap: 12px;
-        padding: 16px;
     }
 }
 
@@ -922,11 +945,6 @@ body.modal-open {
         font-size: 1.3rem;
     }
 
-    .about-img,
-    .about-text {
-        min-width: 0;
-        flex-basis: 100%;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
