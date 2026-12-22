@@ -46,6 +46,8 @@ Maintain the same keys in both files under `i18n/`. Add `data-i18n="your.key"` t
 
 Chinese is selected for Chinese and other non-English browser locales; English is selected for English browser locales. A visitor's explicit selection overrides that default on later visits. If browser storage is disabled, switching still works for the current page.
 
+Credential entries use separate translated headings and short claim/name fragments so they can wrap between complete phrases inside the About column. Keep fragments separate rather than combining a card into one long sentence.
+
 Keep fallback text in `index.html` in English so the content remains readable without JavaScript. Translation scripts are loaded locally and do not require a translation service.
 
 ## Preparing photographs

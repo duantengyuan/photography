@@ -731,40 +731,67 @@ footer {
     }
 }
 
-/* 专业资质样式 */
+/* Short credential groups stay readable inside the About text column. */
 .credentials {
-    margin: 25px 0 35px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 28px 0 36px;
 }
 
 .credential-item {
-    background-color: #f8f9fa;
-    border-radius: 4px;
-    padding: 12px 15px;
-    display: flex;
-    align-items: center;
-    transition: all 0.3s ease;
-    flex: 1 1 calc(50% - 15px);
-    min-width: 200px;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid #e2e7ec;
+    border-radius: 8px;
+    background-color: #fff;
 }
-
 
 .credential-item i {
-    font-size: 1.5rem;
-    margin-right: 15px;
+    width: 24px;
+    margin: 0;
+    color: #4a89dc;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    text-align: center;
 }
 
-.credential-item span {
-    font-weight: 500;
+.credential-content {
+    min-width: 0;
+}
+
+.credential-title {
+    margin: 0 0 6px;
     color: #333;
     font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
 }
 
-@media screen and (max-width: 768px) {
+.credential-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    min-width: 0;
+    color: #5b6672;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.credential-piece {
+    display: inline-block;
+    max-width: 100%;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+@media screen and (max-width: 480px) {
     .credential-item {
-        flex: 1 1 100%;
+        gap: 12px;
+        padding: 16px;
     }
 }
 
