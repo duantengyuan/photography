@@ -239,8 +239,19 @@ header {
     line-height: 1.8;
 }
 
-.honors dd {
+.honors ul {
+    display: grid;
+    gap: 8px;
+    padding: 8px 0 0 1.25em;
+    list-style: disc;
+    text-align: left;
+    color: #5b6672;
+    line-height: 1.7;
     text-wrap: pretty;
+}
+
+.honors li::marker {
+    color: #4a89dc;
 }
 
 .gear dd span {
