@@ -117,5 +117,7 @@ window.photographyLocales["zh-CN"] = {
     "credentials.media.title": "媒体与机构供稿",
     "credentials.media.cctv": "央视",
     "credentials.media.xinhuanet": "新华网",
+    "credentials.media.peoplesDaily": "人民日报",
+    "credentials.media.beijingDaily": "北京日报",
     "credentials.media.mfa": "外交部"
 };

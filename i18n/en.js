@@ -117,5 +117,7 @@ window.photographyLocales["en"] = {
     "credentials.media.title": "Media & institutional contributions",
     "credentials.media.cctv": "CCTV",
     "credentials.media.xinhuanet": "Xinhuanet",
+    "credentials.media.peoplesDaily": "People’s Daily",
+    "credentials.media.beijingDaily": "Beijing Daily",
     "credentials.media.mfa": "Ministry of Foreign Affairs"
 };
