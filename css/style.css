@@ -193,39 +193,59 @@ header {
     text-align: left;
 }
 
-.skills {
-    margin-top: 40px;
-}
-
-.skills h3 {
-    margin-bottom: 20px;
+.gear h3 {
+    margin-bottom: 8px;
     font-size: 1.5rem;
     text-align: left;
 }
 
-.skill-item {
-    margin-bottom: 15px;
-}
-
-.skill-item span {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 500;
+.gear-row {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 16px 0;
     text-align: left;
 }
 
-.skill-bar {
-    width: 100%;
-    height: 10px;
-    background-color: #e9ecef;
-    border-radius: 5px;
-    overflow: hidden;
+.gear-row + .gear-row {
+    border-top: 1px solid #e2e7ec;
 }
 
-.skill-progress {
-    height: 100%;
-    background-color: #4a89dc;
-    border-radius: 5px;
+.gear-row dt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    align-self: start;
+}
+
+.gear-row .line-icon {
+    font-size: 24px;
+}
+
+.gear-row dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    color: #5b6672;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.gear-row dd span {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px), (min-width: 769px) and (max-width: 1080px) {
+    .gear-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gear-row dd {
+        margin-left: 36px;
+    }
 }
 
 /* 作品集 */
