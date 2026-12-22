@@ -1,5 +1,5 @@
 (() => {
-    const locales = window.photographyLocales;
+    const locales = window.photographyLocales ?? {};
     const storageKey = 'photography.language';
     let storedLanguage;
     try {
@@ -10,8 +10,8 @@
     const preferredLanguage = navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh-CN';
     let language = Object.hasOwn(locales, storedLanguage) ? storedLanguage : preferredLanguage;
 
-    function translate(key) {
-        return locales[language][key] ?? locales.en[key] ?? key;
+    function translate(key, fallback = key) {
+        return locales[language]?.[key] ?? locales.en?.[key] ?? fallback;
     }
 
     function setLanguage(nextLanguage) {
@@ -19,11 +19,11 @@
         language = nextLanguage;
         document.documentElement.lang = language;
         document.querySelectorAll('[data-i18n]').forEach(element => {
-            element.textContent = translate(element.dataset.i18n);
+            element.textContent = translate(element.dataset.i18n, element.textContent);
         });
         for (const attribute of ['alt', 'aria-label', 'content']) {
             document.querySelectorAll(`[data-i18n-${attribute}]`).forEach(element => {
-                element.setAttribute(attribute, translate(element.getAttribute(`data-i18n-${attribute}`)));
+                element.setAttribute(attribute, translate(element.getAttribute(`data-i18n-${attribute}`), element.getAttribute(attribute)));
             });
         }
         document.querySelectorAll('[data-language]').forEach(button => {

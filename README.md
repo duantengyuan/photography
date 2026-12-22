@@ -42,6 +42,8 @@ Open [localhost:8000](http://localhost:8000). The static assets are also compati
 
 ## Updating translations
 
+When changing the dictionaries, translation script, or stylesheet, update the corresponding `?v=` values in `index.html` to prevent stale cached assets.
+
 Maintain the same keys in both files under `i18n/`. Add `data-i18n="your.key"` to elements containing translated text. Attribute translations use `data-i18n-alt`, `data-i18n-aria-label`, or `data-i18n-content`.
 
 Chinese is selected for Chinese and other non-English browser locales; English is selected for English browser locales. A visitor's explicit selection overrides that default on later visits. If browser storage is disabled, switching still works for the current page.
