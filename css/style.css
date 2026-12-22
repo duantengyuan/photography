@@ -1066,8 +1066,7 @@ section {
     padding: 18px 0 0;
 }
 
-.video-platform,
-.video-camera {
+.video-platform {
     color: #5b6672;
     font-size: 0.95rem;
 }

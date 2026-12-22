@@ -56,7 +56,6 @@ window.photographyLocales["en"] = {
     "video.douyin.views": "120M+",
     "video.rednote.title": "Six seconds to capture an extraordinary photograph",
     "video.rednote.views": "100K+",
-    "video.rednote.camera": "vivo X300 Pro",
     "experience.government.tangshan": "Photography collaboration with Tangshan Culture and Tourism at Hetou Old Street.",
     "experience.commercial.zeekr": "ZEEKR 009 photography.",
     "experience.commercial.yili": "Promotional film for Yili’s World Cup campaign.",

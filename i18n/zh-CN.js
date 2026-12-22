@@ -56,7 +56,6 @@ window.photographyLocales["zh-CN"] = {
     "video.douyin.views": "1.2亿+",
     "video.rednote.title": "6秒，看一张神图的诞生！",
     "video.rednote.views": "10万+",
-    "video.rednote.camera": "vivo X300 Pro",
     "experience.government.tangshan": "唐山文旅河头老街拍摄合作",
     "experience.commercial.zeekr": "极氪009拍摄",
     "experience.commercial.yili": "伊利世界杯活动宣传片",
