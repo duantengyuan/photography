@@ -119,9 +119,11 @@ Serve the repository and verify these behaviors in a browser:
 
 ## Publishing
 
-The website is published with GitHub Pages. Deploy the repository root, including both WebP directories and the `i18n/` directory. No backend, package installation, or runtime image conversion is needed on the host.
+The GitHub Pages site at [duantengyuan.github.io/photography](https://duantengyuan.github.io/photography/) is served from the repository root.
 
-Local changes become public only after they are committed, pushed to the configured publishing branch, and successfully deployed by GitHub Pages.
+Each push to `master` also triggers the [Cloudflare Pages deployment workflow](.github/workflows/deploy-cloudflare-pages.yml) for [lilhappiness-photography.pages.dev](https://lilhappiness-photography.pages.dev/). The workflow checks the JavaScript and uploads the HTML, CSS, JavaScript, translations, and images. The site requires no build step or backend.
+
+The workflow uses the `CLOUDFLARE_ACCOUNT_ID` repository variable and the `CLOUDFLARE_API_TOKEN` repository secret. The token needs Cloudflare Pages Edit permission for the account that owns the project. Check the repository's Actions tab for deployment results.
 
 ## License
 
