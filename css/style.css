@@ -302,6 +302,26 @@ header {
     text-wrap: pretty;
 }
 
+@media (max-width: 576px) {
+    .honors-groups {
+        --honors-icon-size: 17px;
+        --honors-icon-gap: 7px;
+        gap: 14px;
+        margin-top: 12px;
+    }
+
+    .honors-group h4 {
+        margin-bottom: 5px;
+        font-size: 1rem;
+    }
+
+    .honors-group ul {
+        gap: 4px;
+        font-size: 0.875rem;
+        line-height: 1.55;
+    }
+}
+
 @media (min-width: 960px) {
     .honors-groups {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
