@@ -6,7 +6,7 @@
     <title data-i18n="site.title">Lilhappiness · Photography Portfolio</title>
     <meta name="description" data-i18n-content="site.description" content="Photography by Tengyuan Duan (Lilhappiness): cityscapes, landscapes, documentary work, brand collaborations, and featured social media projects.">
     <link rel="preload" as="image" href="images/works_compressed/snow-mountain-panorama.webp" fetchpriority="high">
-    <link rel="stylesheet" href="css/style.css?v=20261231-4">
+    <link rel="stylesheet" href="css/style.css?v=20261231-5">
 </head>
 <body>
     <!-- Navigation -->
@@ -69,43 +69,49 @@
                     <img src="images/works_compressed/4.webp" alt="Photographer portrait" data-i18n-alt="alt.profile" width="1805" height="2400" loading="lazy" decoding="async">
                 </div>
                 <div class="about-text">
-                    <p data-i18n="about.intro">I’m Tengyuan Duan, a Beijing-based photographer and digital creator known as Mi Xiao Le (Lilhappiness). I specialize in landscape photography and love documenting everyday life through my lens.</p>
-                    <p data-i18n="about.story">My landscape photography explores the connection between places, time, and emotion. Working across cities and the outdoors, I use light and shadow to capture overlooked moments, from the grandeur of nature to the rhythm of urban life.</p>
-                    
-                    <div class="credentials">
-                        <div class="credential-item">
-                            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
-                            <div class="credential-content">
-                                <h3 class="credential-title" data-i18n="credentials.platforms.title">Platform partnerships</h3>
-                                <div class="credential-details">
-                                    <span class="credential-piece" data-i18n="credentials.platforms.vcg">VCG</span>
-                                    <span class="credential-piece" data-i18n="credentials.platforms.mepai">Mepai</span>
-                                    <span class="credential-piece" data-i18n="credentials.platforms.tuchong">Tuchong</span>
-                                    <span class="credential-piece" data-i18n="credentials.platforms.nisi">NiSi</span>
+                    <p class="about-intro" data-i18n="about.intro">I’m Tengyuan Duan, a Beijing-based photographer and digital creator known as Mi Xiao Le (Lilhappiness). I specialize in landscape photography and love documenting everyday life through my lens.</p>
+                    <div class="about-tabs" role="tablist" aria-label="About" data-i18n-aria-label="nav.about" hidden>
+                        <button type="button" id="about-practice-tab" role="tab" aria-controls="about-practice" aria-selected="true" data-i18n="about.practiceTab">Work &amp; partners</button>
+                        <button type="button" id="about-honors-tab" role="tab" aria-controls="about-honors" aria-selected="false" tabindex="-1" data-i18n="about.honorsTab">Honors</button>
+                        <button type="button" id="about-gear-tab" role="tab" aria-controls="about-gear" aria-selected="false" tabindex="-1" data-i18n="gear.title">Equipment</button>
+                    </div>
+                    <div class="about-practice" id="about-practice">
+                        <p class="about-story" data-i18n="about.story">My landscape photography explores the connection between places, time, and emotion. Working across cities and the outdoors, I use light and shadow to capture overlooked moments, from the grandeur of nature to the rhythm of urban life.</p>
+                        <div class="credentials">
+                            <div class="credential-item">
+                                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+                                <div class="credential-content">
+                                    <h3 class="credential-title" data-i18n="credentials.platforms.title">Platform partnerships</h3>
+                                    <div class="credential-details">
+                                        <span class="credential-piece" data-i18n="credentials.platforms.vcg">VCG</span>
+                                        <span class="credential-piece" data-i18n="credentials.platforms.mepai">Mepai</span>
+                                        <span class="credential-piece" data-i18n="credentials.platforms.tuchong">Tuchong</span>
+                                        <span class="credential-piece" data-i18n="credentials.platforms.nisi">NiSi</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="credential-item">
-                            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
-                            <div class="credential-content">
-                                <h3 class="credential-title" data-i18n="credentials.brands.title">Brand credentials</h3>
-                                <div class="credential-details">
-                                    <span class="credential-piece" data-i18n="credentials.brands.vivoCertified">vivo Blueprint Imaging certified photographer</span>
-                                    <span class="credential-piece" data-i18n="credentials.brands.vivoCreator">vivo contracted creator</span>
-                                    <span class="credential-piece" data-i18n="credentials.brands.llano">llano annual contracted photographer</span>
+                            <div class="credential-item">
+                                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                                <div class="credential-content">
+                                    <h3 class="credential-title" data-i18n="credentials.brands.title">Brand credentials</h3>
+                                    <div class="credential-details">
+                                        <span class="credential-piece" data-i18n="credentials.brands.vivoCertified">vivo Blueprint Imaging certified photographer</span>
+                                        <span class="credential-piece" data-i18n="credentials.brands.vivoCreator">vivo contracted creator</span>
+                                        <span class="credential-piece" data-i18n="credentials.brands.llano">llano annual contracted photographer</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="credential-item">
-                            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>
-                            <div class="credential-content">
-                                <h3 class="credential-title" data-i18n="credentials.media.title">Media &amp; institutional contributions</h3>
-                                <div class="credential-details">
-                                    <span class="credential-piece" data-i18n="credentials.media.cctv">CCTV</span>
-                                    <span class="credential-piece" data-i18n="credentials.media.xinhuanet">Xinhuanet</span>
-                                    <span class="credential-piece" data-i18n="credentials.media.peoplesDaily">People’s Daily</span>
-                                    <span class="credential-piece" data-i18n="credentials.media.beijingDaily">Beijing Daily</span>
-                                    <span class="credential-piece" data-i18n="credentials.media.mfa">Ministry of Foreign Affairs</span>
+                            <div class="credential-item">
+                                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>
+                                <div class="credential-content">
+                                    <h3 class="credential-title" data-i18n="credentials.media.title">Media &amp; institutional contributions</h3>
+                                    <div class="credential-details">
+                                        <span class="credential-piece" data-i18n="credentials.media.cctv">CCTV</span>
+                                        <span class="credential-piece" data-i18n="credentials.media.xinhuanet">Xinhuanet</span>
+                                        <span class="credential-piece" data-i18n="credentials.media.peoplesDaily">People’s Daily</span>
+                                        <span class="credential-piece" data-i18n="credentials.media.beijingDaily">Beijing Daily</span>
+                                        <span class="credential-piece" data-i18n="credentials.media.mfa">Ministry of Foreign Affairs</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -113,7 +119,7 @@
                 </div>
             </div>
             <div class="about-details">
-                <div class="honors">
+                <div class="honors" id="about-honors">
                     <h3 data-i18n="honors.title">Honors and contributions</h3>
                     <div class="honors-groups">
                         <div class="honors-group">
@@ -154,7 +160,7 @@
                     </div>
                 </div>
 
-                <div class="gear">
+                <div class="gear" id="about-gear">
                     <h3 data-i18n="gear.title">Equipment</h3>
                     <dl>
                         <div class="detail-row">
@@ -678,10 +684,10 @@
         </div>
     </footer>
 
-    <script src="i18n/zh-CN.js?v=20261231-2" defer></script>
-    <script src="i18n/en.js?v=20261231-2" defer></script>
+    <script src="i18n/zh-CN.js?v=20261231-5" defer></script>
+    <script src="i18n/en.js?v=20261231-5" defer></script>
     <script src="js/i18n.js?v=20261222-3" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=20261231-5" defer></script>
     <script src="js/hero-carousel.js" defer></script>
 </body>
 </html>

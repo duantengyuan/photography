@@ -108,13 +108,14 @@ Serve the repository and verify these behaviors in a browser:
 
 - Both languages update navigation, body copy, page metadata, image descriptions, and control labels. Refreshing preserves the selected language.
 - Each honors heading aligns with its list text in both languages. The groups stack in reading order on narrow screens.
+- On phones, the portrait sits beside the introduction. The About tabs switch between creative work and partnerships, honors, and equipment. All three panels are visible on desktop.
 - The hero loads only its first photograph initially. Rotation, manual navigation, touch swipes, playback controls, reduced-motion behavior, and failed-image handling work without blanking the current photograph.
 - Initial loading defers distant previews and does not fetch gallery display images until they are opened.
 - Category filters stay on one row in both languages, and returning to All restores the complete gallery. The masonry gallery keeps three columns on phones as well as desktops.
 - Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.
 - All images load after scrolling through the page, with no missing assets or uncaught JavaScript errors.
 - Mobile navigation and language switching work without horizontal scrolling.
-- Social profile, contact, and video links match the supplied destinations in both languages. The WeChat contact tooltip remains inside the viewport on narrow screens.
+- Social profile, contact, and video links match the supplied destinations in both languages. On phones, the profiles can be swiped horizontally and the featured videos sit side by side. The WeChat contact tooltip remains inside the viewport on narrow screens.
 - Retired portfolio categories have no remaining cards, filters, or image references.
 - Check image references in HTML (including `data-full` and `data-src`), JavaScript, and CSS masks before removing assets.
 

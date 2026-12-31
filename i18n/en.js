@@ -9,6 +9,8 @@ window.photographyLocales["en"] = {
     "hero.cta": "View portfolio",
     "about.intro": "I’m Tengyuan Duan, a Beijing-based photographer and digital creator known as Mi Xiao Le (Lilhappiness). I specialize in landscape photography and love documenting everyday life through my lens.",
     "about.story": "My landscape photography explores the connection between places, time, and emotion. Working across cities and the outdoors, I use light and shadow to capture overlooked moments, from the grandeur of nature to the rhythm of urban life.",
+    "about.practiceTab": "Work & partners",
+    "about.honorsTab": "Honors",
     "gear.title": "Equipment",
     "gear.handheld": "Handheld gear",
     "gear.cameras": "Cameras",

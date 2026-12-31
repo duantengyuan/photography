@@ -182,13 +182,13 @@ header {
     text-wrap: pretty;
 }
 
-.about-text p:first-child {
+.about-text .about-intro {
     margin-bottom: 16px;
     font-size: clamp(1.125rem, 1.5vw, 1.25rem);
     font-weight: 500;
 }
 
-.about-text p + p {
+.about-text .about-story {
     color: #515c67;
 }
 
@@ -915,6 +915,166 @@ footer {
     }
 }
 
+@media (max-width: 768px) {
+    #about,
+    #social {
+        padding-block: clamp(34px, 8vw, 52px);
+    }
+
+    #about h2,
+    #social h2 {
+        margin-bottom: 26px;
+        font-size: clamp(1.75rem, 6vw, 2rem);
+        text-align: left;
+    }
+
+    #social h2::after {
+        left: 0;
+        transform: none;
+    }
+
+    .about-content {
+        grid-template-columns: clamp(84px, 26vw, 150px) minmax(0, 1fr);
+        align-items: center;
+        gap: 12px 14px;
+    }
+
+    .about-img {
+        width: 100%;
+        align-self: start;
+    }
+
+    .about-img img {
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center 40%;
+    }
+
+    .about-text {
+        display: contents;
+    }
+
+    .about-text .about-intro {
+        margin-bottom: 0;
+        font-size: clamp(0.875rem, 3.7vw, 1.0625rem);
+        line-height: 1.6;
+    }
+
+    .about-tabs,
+    .about-practice {
+        grid-column: 1 / -1;
+    }
+
+    .about-tabs {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        border-bottom: 1px solid #dce3ea;
+    }
+
+    .about-tabs button {
+        flex: 1 0 auto;
+        min-height: 44px;
+        padding-inline: 6px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: #48596b;
+        cursor: pointer;
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .about-tabs button[aria-selected="true"] {
+        border-bottom-color: #326cae;
+        color: #234d80;
+        font-weight: 600;
+    }
+
+    .about-tabs button:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .about-text .about-story {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .credentials {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 12px;
+        margin-top: 12px;
+    }
+
+    .credential-item {
+        grid-template-columns: 16px minmax(0, 1fr);
+        align-content: start;
+        gap: 7px;
+        padding-block: 8px;
+    }
+
+    .credential-item:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .credential-item .line-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .credential-title {
+        margin-bottom: 4px;
+        font-size: 0.8125rem;
+    }
+
+    .credential-details {
+        gap: 3px 7px;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+    }
+
+    .credential-piece {
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .about-details {
+        display: block;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .about-details > :not([hidden]) {
+        margin-top: 12px;
+    }
+
+    .about-details [role="tabpanel"] > h3 {
+        display: none;
+    }
+
+    .honors[role="tabpanel"] .honors-groups {
+        margin-top: 0;
+    }
+
+    .gear dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gear .detail-row {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 8px 0;
+        border-top: 1px solid #e2e7ec;
+    }
+
+    .gear .detail-row dd {
+        margin-left: 0;
+    }
+}
+
 /* Preserve image aspect ratios before native lazy loading starts. */
 img {
     height: auto;
@@ -1269,22 +1429,117 @@ section {
 
 @media screen and (max-width: 768px) {
     .social-profiles {
-        grid-template-columns: 1fr;
-        margin-bottom: 44px;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: clamp(112px, 42%, 220px);
+        gap: 10px;
+        margin: 0 0 18px;
+        padding: 2px 2px 8px;
+        overflow-x: auto;
+        border: 0;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 2px;
+        scrollbar-width: thin;
     }
 
     .social-profile {
-        padding: 24px 4px;
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid #e0e7ee;
+        border-radius: 8px;
+        background-color: #f7f9fb;
+        scroll-snap-align: start;
     }
 
     .social-profile + .social-profile {
-        border-top: 1px solid #dde3e9;
-        border-left: 0;
+        border-left-color: #e0e7ee;
+    }
+
+    .social-profile:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .profile-platform,
+    .video-platform {
+        gap: 5px;
+        font-size: 0.75rem;
+    }
+
+    .profile-platform {
+        margin-bottom: 4px;
+    }
+
+    .profile-platform .platform-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .social-profile h3 {
+        margin-bottom: 3px;
+        font-size: 0.9375rem;
+        line-height: 1.35;
+    }
+
+    .profile-followers {
+        gap: 2px 5px;
+        margin-bottom: 3px;
+        font-size: 0.75rem;
+    }
+
+    .profile-followers strong {
+        font-size: 1.125rem;
+    }
+
+    .profile-link {
+        font-size: 0.75rem;
+        text-underline-offset: 2px;
+    }
+
+    .featured-videos > h3 {
+        margin-bottom: 10px;
+        font-size: 1.125rem;
     }
 
     .video-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 10px;
+    }
+
+    .video-cover {
+        aspect-ratio: 16 / 10;
+    }
+
+    .video-play {
+        width: 32px;
+        height: 32px;
+    }
+
+    .video-play::before {
+        margin-left: 3px;
+        border-width: 5px 0 5px 8px;
+    }
+
+    .video-action {
+        display: none;
+    }
+
+    .video-details {
+        padding-top: 6px;
+    }
+
+    .video-details h4 {
+        margin: 3px 0 4px;
+        font-size: 0.875rem;
+        line-height: 1.45;
+    }
+
+    .video-views {
+        gap: 4px;
+        margin-top: 0;
+        font-size: 0.75rem;
+    }
+
+    .video-views strong {
+        font-size: 1rem;
     }
 }
 
@@ -1522,4 +1777,11 @@ section {
     width: 22px;
     height: 22px;
     border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .video-platform .platform-icon {
+        width: 16px;
+        height: 16px;
+    }
 }

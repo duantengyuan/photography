@@ -26,6 +26,56 @@ document.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeNavigation();
 });
 
+const aboutTabs = document.querySelector('.about-tabs');
+const aboutTabButtons = [...aboutTabs.querySelectorAll('button')];
+const aboutPanels = aboutTabButtons.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+const aboutMobile = matchMedia('(max-width: 768px)');
+let activeAboutTab = 0;
+
+function updateAboutTabs() {
+    const enabled = aboutMobile.matches;
+    aboutTabs.hidden = !enabled;
+    aboutTabButtons.forEach((tab, index) => {
+        const selected = index === activeAboutTab;
+        const panel = aboutPanels[index];
+        tab.tabIndex = selected ? 0 : -1;
+        tab.setAttribute('aria-selected', String(selected));
+        panel.hidden = enabled && !selected;
+        if (enabled) {
+            panel.setAttribute('role', 'tabpanel');
+            panel.setAttribute('aria-labelledby', tab.id);
+            panel.tabIndex = 0;
+        } else {
+            panel.removeAttribute('role');
+            panel.removeAttribute('aria-labelledby');
+            panel.removeAttribute('tabindex');
+        }
+    });
+}
+
+aboutTabButtons.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+        activeAboutTab = index;
+        updateAboutTabs();
+    });
+});
+aboutTabs.addEventListener('keydown', event => {
+    const count = aboutTabButtons.length;
+    const destinations = {
+        ArrowLeft: (activeAboutTab + count - 1) % count,
+        ArrowRight: (activeAboutTab + 1) % count,
+        Home: 0,
+        End: count - 1,
+    };
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    activeAboutTab = destinations[event.key];
+    updateAboutTabs();
+    aboutTabButtons[activeAboutTab].focus();
+});
+aboutMobile.addEventListener('change', updateAboutTabs);
+updateAboutTabs();
+
 const portfolioItems = [...document.querySelectorAll('.portfolio-item')];
 const filterButtons = document.querySelectorAll('.filter-btn');
 filterButtons.forEach(button => {
