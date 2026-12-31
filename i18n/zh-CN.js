@@ -16,6 +16,7 @@ window.photographyLocales["zh-CN"] = {
     "category.landscape": "风光摄影",
     "category.documentary": "纪实摄影",
     "filter.all": "全部",
+    "filter.documentary": "纪实摄影",
     "category.city": "城市风光",
     "category.nature": "自然风光",
     "experience.government": "政府合作",

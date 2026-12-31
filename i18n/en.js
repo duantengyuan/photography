@@ -16,6 +16,7 @@ window.photographyLocales["en"] = {
     "category.landscape": "Landscape photography",
     "category.documentary": "Documentary photography",
     "filter.all": "All",
+    "filter.documentary": "Documentary",
     "category.city": "Cityscapes",
     "category.nature": "Landscapes",
     "experience.government": "Public sector",

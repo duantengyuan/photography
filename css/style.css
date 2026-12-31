@@ -262,46 +262,67 @@ header {
 .honors-groups {
     display: grid;
     align-items: start;
-    gap: clamp(18px, 2.5vw, 30px);
+    gap: clamp(12px, 2vw, 22px);
     margin-top: 16px;
 }
 
 .honors-group {
-    padding-top: 14px;
-    border-top: 1px solid #dce2e8;
+    min-width: 0;
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid #dce5ee;
+    border-radius: 12px;
+    background-color: #fff;
 }
 
 .honors-publications {
-    padding: 14px 16px 16px;
-    border-top-color: #4a89dc;
-    background-color: #edf3fa;
+    background-color: #f4f8fc;
 }
 
 .honors-group h4 {
-    margin-bottom: 8px;
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #25364b;
+    font-size: 1.0625rem;
     font-weight: 600;
-    line-height: 1.5;
+    line-height: 1.4;
+}
+
+.honors-group .line-icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    border-radius: 8px;
+    background-color: #e7f0fb;
+    color: #326cae;
 }
 
 .honors-group ul {
-    display: grid;
-    gap: 8px;
-    max-width: 68ch;
-    padding-left: 1.15em;
-    list-style: disc;
-    color: #5b6672;
+    max-width: 64ch;
+    list-style: none;
+    color: #48596b;
+    font-size: 0.9375rem;
     line-height: 1.7;
     text-wrap: pretty;
 }
 
-.honors-group li::marker {
-    color: #4a89dc;
+.honors-group li + li {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e3eaf1;
 }
 
 @media (min-width: 960px) {
     .honors-groups {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .honors-competitions {
+        grid-column: 2;
+        grid-row: 1 / span 2;
     }
 
     .gear dl {
@@ -336,55 +357,90 @@ header {
 
 .portfolio-filter {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
+    gap: clamp(3px, 1.25vw, 12px);
+    margin-bottom: clamp(16px, 3vw, 30px);
+    padding: 5px;
+    overflow-x: auto;
+    scrollbar-width: thin;
 }
 
 .filter-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 clamp(7px, 2vw, 20px);
     background: none;
     border: none;
-    padding: 8px 20px;
-    margin: 5px;
+    border-radius: 22px;
+    color: #25364b;
     cursor: pointer;
-    font-size: 1rem;
-    border-radius: 25px;
-    transition: all 0.3s ease;
+    font-size: clamp(0.8125rem, 3.5vw, 1rem);
+    white-space: nowrap;
 }
 
-.filter-btn:hover, .filter-btn.active {
-    background-color: #4a89dc;
+.filter-btn:first-child {
+    margin-inline-start: auto;
+}
+
+.filter-btn:last-child {
+    margin-inline-end: auto;
+}
+
+.filter-btn:focus-visible {
+    outline-offset: 2px;
+}
+
+.filter-btn.active {
+    background-color: #2c65a6;
     color: white;
 }
 
 .portfolio-grid {
+    --gallery-gap: clamp(5px, 1.6vw, 20px);
     column-count: 3;
-    column-gap: 20px;
+    column-gap: var(--gallery-gap);
 }
 
 .portfolio-item {
     position: relative;
     overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: clamp(3px, 0.85vw, 8px);
     cursor: pointer;
-    margin-bottom: 20px;
+    margin-bottom: var(--gallery-gap);
     break-inside: avoid;
-    transition: transform 0.3s ease;
     background-color: #f0f0f0;
 }
 
-.portfolio-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+.portfolio-item:focus-visible {
+    outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .filter-btn:not(.active):hover {
+        background-color: #edf3fa;
+    }
+
+    .portfolio-item:hover {
+        box-shadow: 0 0 0 2px #4a89dc;
+    }
 }
 
 .portfolio-item img {
     width: 100%;
     display: block;
     object-fit: cover;
-    transition: transform 0.4s ease;
-    border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+    #portfolio .container {
+        padding-inline: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .filter-btn {
+        padding-inline: 4px;
+    }
 }
 
 /* 工作经验 */
@@ -735,12 +791,7 @@ footer {
     transform: none;
 }
 
-/* 响应式瀑布流 */
 @media screen and (max-width: 992px) {
-    .portfolio-grid {
-        column-count: 2;
-    }
-    
     .timeline {
         padding: 0 20px;
     }
@@ -782,12 +833,6 @@ footer {
     
     .timeline-item:nth-child(even) .timeline-date {
         left: auto;
-    }
-}
-
-@media screen and (max-width: 576px) {
-    .portfolio-grid {
-        column-count: 1;
     }
 }
 

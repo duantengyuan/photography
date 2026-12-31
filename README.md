@@ -110,7 +110,7 @@ Serve the repository and verify these behaviors in a browser:
 - The three honors groups appear in the same order in both languages and stack on narrow screens.
 - The hero loads only its first photograph initially. Rotation, manual navigation, touch swipes, playback controls, reduced-motion behavior, and failed-image handling work without blanking the current photograph.
 - Initial loading defers distant previews and does not fetch gallery display images until they are opened.
-- Every category filters correctly, and returning to All restores the complete gallery.
+- Category filters stay on one row in both languages, and returning to All restores the complete gallery. The masonry gallery keeps three columns on phones as well as desktops.
 - Clicking or pressing Enter/Space on a photograph opens one dialog; Escape, its close button, and the backdrop dismiss it.
 - All images load after scrolling through the page, with no missing assets or uncaught JavaScript errors.
 - Mobile navigation and language switching work without horizontal scrolling.
