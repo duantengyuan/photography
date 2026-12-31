@@ -163,16 +163,12 @@ header {
 }
 
 /* 关于我 */
-.about-content,
-.about-details {
+.about-content {
     display: grid;
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: center;
     gap: clamp(28px, 4vw, 60px);
     text-align: left;
-}
-
-.about-content {
-    align-items: center;
 }
 
 .about-img img {
@@ -197,15 +193,16 @@ header {
 }
 
 .about-details {
-    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    display: grid;
+    gap: clamp(28px, 4vw, 44px);
+    text-align: left;
     margin-top: 40px;
     padding-top: 32px;
     border-top: 1px solid #dce2e8;
 }
 
 @media (max-width: 850px) {
-    .about-content,
-    .about-details {
+    .about-content {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -262,19 +259,60 @@ header {
     line-height: 1.8;
 }
 
-.honors ul {
+.honors-groups {
+    display: grid;
+    align-items: start;
+    gap: clamp(18px, 2.5vw, 30px);
+    margin-top: 16px;
+}
+
+.honors-group {
+    padding-top: 14px;
+    border-top: 1px solid #dce2e8;
+}
+
+.honors-publications {
+    padding: 14px 16px 16px;
+    border-top-color: #4a89dc;
+    background-color: #edf3fa;
+}
+
+.honors-group h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.honors-group ul {
     display: grid;
     gap: 8px;
-    padding: 8px 0 0 1.25em;
+    max-width: 68ch;
+    padding-left: 1.15em;
     list-style: disc;
-    text-align: left;
     color: #5b6672;
     line-height: 1.7;
     text-wrap: pretty;
 }
 
-.honors li::marker {
+.honors-group li::marker {
     color: #4a89dc;
+}
+
+@media (min-width: 960px) {
+    .honors-groups {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+    }
+
+    .gear dl {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2.5vw, 30px);
+    }
+
+    .gear .detail-row {
+        border-top: 1px solid #e2e7ec;
+    }
 }
 
 .gear dd span {

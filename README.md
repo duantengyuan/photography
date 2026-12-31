@@ -107,6 +107,7 @@ node --check i18n/en.js
 Serve the repository and verify these behaviors in a browser:
 
 - Both languages update navigation, body copy, page metadata, image descriptions, and control labels. Refreshing preserves the selected language.
+- The three honors groups appear in the same order in both languages and stack on narrow screens.
 - The hero loads only its first photograph initially. Rotation, manual navigation, touch swipes, playback controls, reduced-motion behavior, and failed-image handling work without blanking the current photograph.
 - Initial loading defers distant previews and does not fetch gallery display images until they are opened.
 - Every category filters correctly, and returning to All restores the complete gallery.
