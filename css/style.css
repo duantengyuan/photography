@@ -260,29 +260,23 @@ header {
 }
 
 .honors-groups {
+    --honors-icon-size: 20px;
+    --honors-icon-gap: 10px;
     display: grid;
     align-items: start;
-    gap: clamp(12px, 2vw, 22px);
-    margin-top: 16px;
+    gap: 24px clamp(28px, 4vw, 52px);
+    margin-top: 20px;
 }
 
 .honors-group {
     min-width: 0;
-    padding: clamp(14px, 2vw, 24px);
-    border: 1px solid #dce5ee;
-    border-radius: 12px;
-    background-color: #fff;
-}
-
-.honors-publications {
-    background-color: #f4f8fc;
 }
 
 .honors-group h4 {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: var(--honors-icon-gap);
+    margin-bottom: 8px;
     color: #25364b;
     font-size: 1.0625rem;
     font-weight: 600;
@@ -291,27 +285,21 @@ header {
 
 .honors-group .line-icon {
     flex: none;
-    width: 34px;
-    height: 34px;
-    padding: 7px;
-    border-radius: 8px;
-    background-color: #e7f0fb;
+    width: var(--honors-icon-size);
+    height: var(--honors-icon-size);
     color: #326cae;
 }
 
 .honors-group ul {
+    display: grid;
+    gap: 8px;
     max-width: 64ch;
+    margin-inline-start: calc(var(--honors-icon-size) + var(--honors-icon-gap));
     list-style: none;
     color: #48596b;
     font-size: 0.9375rem;
     line-height: 1.7;
     text-wrap: pretty;
-}
-
-.honors-group li + li {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #e3eaf1;
 }
 
 @media (min-width: 960px) {
@@ -321,8 +309,19 @@ header {
     }
 
     .honors-competitions {
+        display: grid;
         grid-column: 2;
         grid-row: 1 / span 2;
+        grid-template-rows: auto 1fr;
+        align-self: stretch;
+    }
+
+    .honors-competitions ul {
+        align-content: space-between;
+    }
+
+    .honors-contributions {
+        align-self: end;
     }
 
     .gear dl {
